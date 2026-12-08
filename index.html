@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101427">
+  <title>ASTRA: Echoes of Aether</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>ASTRA</b><span>ECHOES OF AETHER</span></div></div>
+      <div class="encounter-title"><span class="eyebrow">EXPEDICIÓN · CAPÍTULO 01</span><strong>El umbral del eclipse</strong></div>
+      <div class="battle-meta"><span class="round-pill"><i></i><b id="roundNo">RONDA 01</b></span><button class="icon-btn" id="autoBtn" title="Alternar combate automático" aria-label="Combate automático">AUTO <b>OFF</b></button><button class="icon-btn" id="soundBtn" title="Sonido">♫</button><button class="icon-btn" id="pauseBtn" title="Pausar">Ⅱ</button></div>
+    </header>
+    <section class="turnbar"><div class="turn-label"><span class="spark">✦</span><div><b>ORDEN DE TURNO</b><small>La velocidad determina quién actúa</small></div></div><div class="turn-track" id="turnTrack" aria-label="Orden de turno"></div><div class="turn-hint" id="turnHint">ELIGE UN HÉROE</div></section>
+    <section class="battlefield" id="battlefield">
+      <div class="sky-glow"></div><div class="moon"></div><div class="floating-rune rune-one">ᚷ</div><div class="floating-rune rune-two">✧</div>
+      <div class="back-mountains"></div><div class="ruins ruin-left"></div><div class="ruins ruin-right"></div><div class="ground"></div><div class="ground-rune"></div>
+      <div class="stage-caption"><span class="chapter-tag">ZONA 01</span><span id="stageName">SANTUARIO DE LA LUNA CAÍDA</span></div>
+      <div class="wave-indicator" id="waveIndicator"><span>FORMACIÓN ENEMIGA</span><b>01 <i>/ 03</i></b><div class="wave-dots"><i class="active"></i><i></i><i></i></div></div>
+      <div class="combatants allies" id="allies"></div>
+      <div class="combatants enemies" id="enemies"></div>
+      <div class="battle-vignette"></div><div class="action-flash" id="actionFlash"></div>
+      <div class="combat-toast" id="combatToast"></div>
+      <div class="battle-intro" id="battleIntro"><div class="intro-orbit">✦</div><span>PRÓXIMO ENCUENTRO</span><strong>El umbral del eclipse</strong><small>CUATRO GUARDIANES · TRES OLEADAS</small><button id="beginBtn">INICIAR COMBATE <b>→</b></button></div>
+      <div class="result-overlay hidden" id="resultOverlay"><div class="result-emblem" id="resultEmblem">✦</div><span class="eyebrow" id="resultEyebrow">VICTORIA</span><h2 id="resultTitle">La luz prevalece</h2><p id="resultText">El santuario vuelve a respirar.</p><div class="result-rewards"><span>✧ CRISTALES</span><b>+120</b><i>·</i><span>✦ EXPEDICIÓN</span><b>COMPLETADA</b></div><button id="restartBtn">VOLVER A LUCHAR <b>↻</b></button></div>
+    </section>
+    <section class="command-deck">
+      <div class="party-panel"><div class="section-heading"><div><span class="eyebrow">VÍNCULO DE EQUIPO</span><b>GUARDIANES <i id="partyCount">04 / 04</i></b></div><button class="small-link" id="inspectBtn">ESTADO <span>↗</span></button></div><div class="party-list" id="partyList"></div></div>
+      <div class="action-panel"><div class="action-heading"><div><span class="eyebrow" id="actionEyebrow">TURNO DEL EQUIPO</span><b id="actionTitle">Selecciona un guardián</b></div><div class="energy-total"><span>✦</span><div><b id="teamEnergy">0</b><small>ÉTER</small></div><div class="energy-pips" id="energyPips"></div></div></div><div class="skill-row" id="skillRow"><button class="skill-card" data-skill="basic"><span class="skill-icon basic-icon">⚔</span><span class="skill-copy"><b>Golpe astral</b><small>BÁSICO · GRATIS</small></span><span class="skill-cost">Q</span><span class="cooldown-tag"></span></button><button class="skill-card" data-skill="special"><span class="skill-icon special-icon">✧</span><span class="skill-copy"><b id="specialName">Habilidad</b><small id="specialCost">ESPECIAL · 2 ÉTER</small></span><span class="skill-cost">2</span><span class="cooldown-tag"></span></button><button class="skill-card ultimate" data-skill="ultimate"><span class="skill-icon ult-icon">✹</span><span class="skill-copy"><b id="ultimateName">Límite astral</b><small id="ultimateCost">ULTIMATE · 5 ÉTER</small></span><span class="skill-cost">5</span><span class="cooldown-tag"></span></button></div><div class="target-prompt" id="targetPrompt"><span class="target-cross">◎</span><span>Toca un enemigo para elegir objetivo</span><button id="cancelTarget">CANCELAR</button></div><div class="battle-log" id="battleLog"><span class="log-dot"></span><span>Los guardianes aguardan tu señal.</span></div></div>
+    </section>
+    <div class="status-modal hidden" id="statusModal"><div class="status-card"><button class="modal-close" id="closeStatus">×</button><span class="eyebrow">INFORME DE ESCUADRÓN</span><h2>Estado del equipo</h2><div id="statusContent"></div></div></div>
+    <div class="pause-modal hidden" id="pauseModal"><div class="pause-card"><span class="eyebrow">PAUSA</span><h2>La batalla espera</h2><p>El tiempo se detiene mientras decides.</p><button id="resumeBtn">CONTINUAR <b>→</b></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
